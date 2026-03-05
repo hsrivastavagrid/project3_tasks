@@ -1,0 +1,10 @@
+torch==2.2.1
+torchvision==0.17.1
+diffusers==0.27.2
+transformers==4.39.3
+peft==0.10.0
+accelerate==0.29.1
+datasets==2.18.0
+streamlit==1.33.0
+Pillow==10.3.0
+torchmetrics==1.1.0
