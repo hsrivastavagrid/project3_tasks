@@ -5,3 +5,7 @@ __pycache__/
 
 .DS_Store
 project.txt
+
+sweep_weights*/**/README.md
+
+output_lora/README.md

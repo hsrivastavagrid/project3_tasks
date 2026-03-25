@@ -1,0 +1,61 @@
+Track,Prompt,Prompt_Following,Style_Consistency,Detail_Accuracy
+blip_only,A girl with red hair,0.3146,0.6109,0.2295
+blip_only,A futuristic city at night,0.3186,0.6263,0.2319
+blip_only,A cat wearing a tiny hat,0.2806,0.5906,0.2499
+blip_only,A mechanical robot holding a glowing sword,0.3103,0.5519,0.2201
+blip_only,A cup of coffee spilling on a desk,0.3134,0.693,0.2557
+blip_only,A dense forest with glowing mushrooms,0.339,0.5613,0.2252
+blip_only,A sports car drifting,0.2795,0.5699,0.2276
+blip_only,An astronaut reading a book,0.3518,0.5947,0.2251
+blip_only,A castle floating in the sky,0.3037,0.6292,0.2403
+blip_only,A close up of a detailed eye,0.323,0.6245,0.2695
+blip_only,A dog running in the rain,0.3432,0.5783,0.2442
+blip_only,A plate of sushi,0.3136,0.4931,0.2251
+blip_only,An old man smoking a pipe,0.302,0.5657,0.2157
+blip_only,A sunset over a frozen lake,0.2909,0.6282,0.2341
+blip_only,A dragon sleeping on a pile of gold,0.3102,0.5415,0.2475
+blip_only,A library with floating books,0.2818,0.5657,0.1998
+blip_only,A magical potion in a glass bottle,0.3224,0.5883,0.2352
+blip_only,A person playing a grand piano,0.3029,0.6354,0.2292
+blip_only,A bustling cyberpunk street market,0.3277,0.5663,0.2491
+blip_only,A giant tree with a door in the trunk,0.2733,0.5848,0.2319
+simple_manual,A girl with red hair,0.3109,0.628,0.2356
+simple_manual,A futuristic city at night,0.3024,0.6571,0.2311
+simple_manual,A cat wearing a tiny hat,0.2846,0.5365,0.2423
+simple_manual,A mechanical robot holding a glowing sword,0.3002,0.5633,0.2207
+simple_manual,A cup of coffee spilling on a desk,0.2876,0.6484,0.251
+simple_manual,A dense forest with glowing mushrooms,0.3287,0.5747,0.2354
+simple_manual,A sports car drifting,0.292,0.6245,0.2294
+simple_manual,An astronaut reading a book,0.2882,0.6169,0.2353
+simple_manual,A castle floating in the sky,0.3034,0.6262,0.2595
+simple_manual,A close up of a detailed eye,0.3159,0.6677,0.2722
+simple_manual,A dog running in the rain,0.3315,0.6267,0.2491
+simple_manual,A plate of sushi,0.3013,0.5672,0.2689
+simple_manual,An old man smoking a pipe,0.2823,0.5828,0.2219
+simple_manual,A sunset over a frozen lake,0.2797,0.5164,0.2236
+simple_manual,A dragon sleeping on a pile of gold,0.297,0.5318,0.2449
+simple_manual,A library with floating books,0.3196,0.5749,0.2123
+simple_manual,A magical potion in a glass bottle,0.3118,0.6344,0.2332
+simple_manual,A person playing a grand piano,0.2942,0.6153,0.2237
+simple_manual,A bustling cyberpunk street market,0.3374,0.6023,0.2492
+simple_manual,A giant tree with a door in the trunk,0.2791,0.6777,0.2416
+augmented,A girl with red hair,0.3049,0.6073,0.2316
+augmented,A futuristic city at night,0.2908,0.6332,0.2297
+augmented,A cat wearing a tiny hat,0.2337,0.5637,0.2431
+augmented,A mechanical robot holding a glowing sword,0.3083,0.5702,0.2183
+augmented,A cup of coffee spilling on a desk,0.284,0.6151,0.2205
+augmented,A dense forest with glowing mushrooms,0.3291,0.5729,0.2339
+augmented,A sports car drifting,0.2921,0.6047,0.2387
+augmented,An astronaut reading a book,0.3391,0.5603,0.2319
+augmented,A castle floating in the sky,0.3001,0.6211,0.2421
+augmented,A close up of a detailed eye,0.3058,0.5834,0.2618
+augmented,A dog running in the rain,0.2871,0.6076,0.242
+augmented,A plate of sushi,0.3286,0.4959,0.233
+augmented,An old man smoking a pipe,0.2818,0.6006,0.231
+augmented,A sunset over a frozen lake,0.2856,0.6509,0.2409
+augmented,A dragon sleeping on a pile of gold,0.3289,0.5265,0.25
+augmented,A library with floating books,0.3009,0.6295,0.227
+augmented,A magical potion in a glass bottle,0.3181,0.5914,0.2459
+augmented,A person playing a grand piano,0.2934,0.6333,0.2388
+augmented,A bustling cyberpunk street market,0.3285,0.5661,0.2451
+augmented,A giant tree with a door in the trunk,0.2755,0.5899,0.2353

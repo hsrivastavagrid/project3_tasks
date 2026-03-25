@@ -1,0 +1,5 @@
+Injection_Strategy,Adapter_Size_MB,Inference_Latency_Sec
+attention-only,6.13,13.85
+ffn-only,5.35,13.42
+attention-ffn,11.47,13.73
+all-layers,27.95,14.18

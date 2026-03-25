@@ -1,0 +1,6 @@
+Task 3 Dashboard Generated:
+  Injection_Strategy  Adapter_Size_MB  Inference_Latency_Sec
+0     attention-only             6.13                  13.28
+1           ffn-only             5.35                  13.19
+2      attention-ffn            11.47                  13.53
+3         all-layers            27.95                  13.99

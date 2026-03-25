@@ -1,0 +1,6 @@
+Prompt_ID,Prompt_Text,Seed,Image_Path,Style_Consistency,Prompt_Adherence,Latency,Severity
+4,An intense action scene with swords clashing and sparks flying,42,eval_p4_s42.png,0.4468,0.3039,11.2593,Medium
+2,A sprawling futuristic city skyline with flying cars,123,eval_p2_s123.png,0.4506,0.3559,11.2553,Medium
+4,An intense action scene with swords clashing and sparks flying,456,eval_p4_s456.png,0.4563,0.3234,11.2704,Medium
+0,A highly detailed portrait of a young warrior with spiky hair,123,eval_p0_s123.png,0.4803,0.3854,11.2099,Medium
+2,A sprawling futuristic city skyline with flying cars,1024,eval_p2_s1024.png,0.486,0.3658,11.2532,Medium

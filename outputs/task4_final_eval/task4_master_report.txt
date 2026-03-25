@@ -1,0 +1,5 @@
+=== FINAL TASK 4 REPORT ===
+           Track  Prompt_Following  Style_Consistency  Detail_Accuracy
+0      augmented          0.300815            0.59118         0.237030
+1      blip_only          0.310125            0.58998         0.234330
+2  simple_manual          0.302390            0.60364         0.239045

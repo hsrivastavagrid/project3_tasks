@@ -1,0 +1,61 @@
+Track,Prompt,Prompt_Adherence_Score,Text_Embedding_Magnitude
+blip_only,A close up of a girl's face,30.29201316833496,0.9999999403953552
+blip_only,A cat sitting on a windowsill,36.69408416748047,0.9999999403953552
+blip_only,A sprawling futuristic city,35.82647705078125,0.9999998807907104
+blip_only,A warrior holding a sword,31.57487678527832,0.9999998807907104
+blip_only,A cup of coffee on a wooden table,28.41950798034668,0.9999998807907104
+blip_only,A mechanical robot,32.422996520996094,0.9999999403953552
+blip_only,A lush green forest with a river,37.41288375854492,0.9999999403953552
+blip_only,A vintage car driving down a road,36.20095443725586,0.9999999403953552
+blip_only,An astronaut in space,32.037105560302734,0.9999999403953552
+blip_only,A magical castle on a hill,36.59541702270508,0.9999999403953552
+blip_only,A detailed eye looking at the viewer,35.81245040893555,0.9999999403953552
+blip_only,A dog playing in the park,36.020057678222656,0.9999999403953552
+blip_only,A plate of delicious food,26.62754249572754,0.9999998807907104
+blip_only,A wise old man with a beard,32.80055618286133,0.9999999403953552
+blip_only,A beautiful sunset over the ocean,37.238037109375,0.9999999403953552
+blip_only,A fierce dragon breathing fire,30.844566345214844,0.9999999403953552
+blip_only,A quiet library with tall bookshelves,29.02227210998535,1.0
+blip_only,A glowing mushroom in a dark cave,35.51447296142578,0.9999999403953552
+blip_only,A musician playing a guitar,37.56361770629883,0.9999999403953552
+blip_only,A busy street market at night,36.50185012817383,0.9999999403953552
+simple_manual,A close up of a girl's face,29.110118865966797,0.9999999403953552
+simple_manual,A cat sitting on a windowsill,35.72029495239258,0.9999999403953552
+simple_manual,A sprawling futuristic city,35.53820037841797,0.9999998807907104
+simple_manual,A warrior holding a sword,30.937036514282227,0.9999998807907104
+simple_manual,A cup of coffee on a wooden table,26.59716796875,0.9999998807907104
+simple_manual,A mechanical robot,27.82595443725586,0.9999999403953552
+simple_manual,A lush green forest with a river,36.82685089111328,0.9999999403953552
+simple_manual,A vintage car driving down a road,38.73762893676758,0.9999999403953552
+simple_manual,An astronaut in space,36.74571990966797,0.9999999403953552
+simple_manual,A magical castle on a hill,35.920860290527344,0.9999999403953552
+simple_manual,A detailed eye looking at the viewer,34.01094055175781,0.9999999403953552
+simple_manual,A dog playing in the park,34.83134460449219,0.9999999403953552
+simple_manual,A plate of delicious food,30.916479110717773,0.9999998807907104
+simple_manual,A wise old man with a beard,33.951271057128906,0.9999999403953552
+simple_manual,A beautiful sunset over the ocean,34.3694953918457,0.9999999403953552
+simple_manual,A fierce dragon breathing fire,29.851940155029297,0.9999999403953552
+simple_manual,A quiet library with tall bookshelves,27.883787155151367,1.0
+simple_manual,A glowing mushroom in a dark cave,33.83294677734375,0.9999999403953552
+simple_manual,A musician playing a guitar,37.97453689575195,0.9999999403953552
+simple_manual,A busy street market at night,37.1134147644043,0.9999999403953552
+augmented,A close up of a girl's face,29.044015884399414,0.9999999403953552
+augmented,A cat sitting on a windowsill,37.523738861083984,0.9999999403953552
+augmented,A sprawling futuristic city,34.81066131591797,0.9999998807907104
+augmented,A warrior holding a sword,33.63883972167969,0.9999998807907104
+augmented,A cup of coffee on a wooden table,27.654232025146484,0.9999998807907104
+augmented,A mechanical robot,31.62730598449707,0.9999999403953552
+augmented,A lush green forest with a river,35.980533599853516,0.9999999403953552
+augmented,A vintage car driving down a road,38.462242126464844,0.9999999403953552
+augmented,An astronaut in space,30.63658332824707,0.9999999403953552
+augmented,A magical castle on a hill,36.64030075073242,0.9999999403953552
+augmented,A detailed eye looking at the viewer,33.5177001953125,0.9999999403953552
+augmented,A dog playing in the park,33.20345687866211,0.9999999403953552
+augmented,A plate of delicious food,28.718908309936523,0.9999998807907104
+augmented,A wise old man with a beard,34.97035598754883,0.9999999403953552
+augmented,A beautiful sunset over the ocean,33.95895004272461,0.9999999403953552
+augmented,A fierce dragon breathing fire,30.111919403076172,0.9999999403953552
+augmented,A quiet library with tall bookshelves,29.671327590942383,1.0
+augmented,A glowing mushroom in a dark cave,34.5825309753418,0.9999999403953552
+augmented,A musician playing a guitar,37.90379333496094,0.9999999403953552
+augmented,A busy street market at night,36.64023971557617,0.9999999403953552

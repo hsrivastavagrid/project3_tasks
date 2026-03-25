@@ -1,0 +1,2 @@
+Adapter: rank_8
+Global Diversity (Inter-image similarity): 0.5956
