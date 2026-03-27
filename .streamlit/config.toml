@@ -1,0 +1,20 @@
+[server]
+# Use polling instead of the default watcher backend
+fileWatcherType = "poll"
+runOnSave = false
+headless = true
+port = 7860
+enableXsrfProtection = false
+
+[client]
+showErrorDetails = false
+
+[logger]
+level = "info"
+
+[theme]
+primaryColor = "#FF6B6B"
+backgroundColor = "#0E1117"
+secondaryBackgroundColor = "#31333D"
+textColor = "#FAFAFA"
+font = "sans serif"

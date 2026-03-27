@@ -8,3 +8,8 @@ datasets==2.18.0
 streamlit==1.33.0
 Pillow==10.3.0
 torchmetrics==1.1.0
+pandas>=2.0.0
+matplotlib>=3.7.0
+seaborn>=0.13.0
+psutil>=5.9.0
+scikit-image>=0.21.0
