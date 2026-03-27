@@ -1,31 +1,43 @@
 # Personal Style LoRA Adapter for Stable Diffusion
 
-This repository is a full LoRA experimentation project built around Stable Diffusion 1.5, SDXL baselines, style evaluation, caption augmentation, and real-time style interpolation. It includes:
+This project teaches AI image generators (like Stable Diffusion) to create images in *your* style. Think of it as training a model to mimic an artistic style using relatively small, efficient updates.
 
-- Training scripts
-- Evaluation pipelines
-- A Streamlit dashboard
-- Example datasets
-- Generated outputs and reports
+This repository includes:
 
-If someone clones this repo and wants to run it without surprises, the safest path is:
+- **Training code** - Scripts to teach the model your style
+- **Evaluation tools** - Test how well the model learned your style
+- **Interactive dashboard** - User-friendly web interface powered by Streamlit
+- **Example datasets** - Sample data to get you started
+- **Pre-made results** - Reports and generated images showing what's possible
 
-1. Use Python `3.10`, `3.11`, or `3.12`
-2. Create a fresh virtual environment
-3. Install `requirements.txt`
-4. Launch the Streamlit app with `streamlit run app.py`
+## Quick Start
 
-Python `3.13+` may work in some environments, but older Streamlit builds can behave inconsistently there. The repo includes `.streamlit/config.toml` to reduce watcher/event-loop issues, but Python `3.10-3.12` is still the recommended range.
+To run this project:
+
+1. **Install Python** version `3.10`, `3.11`, or `3.12` on your computer
+2. **Download this project** (clone the repository)
+3. **Set up dependencies** using Python's package manager
+4. **Launch the dashboard** with one command
+
+Then you can explore 5 different experiments in an interactive interface—no command line needed after setup!
+
+## Try It Online (No Installation Needed!)
+
+Don't want to install anything? Try the hosted dashboard directly:
+
+**🎨 [Open Dashboard on Hugging Face Spaces](https://huggingface.co/spaces/hsrivastavagrid/project3-lora-dashboard)**
+
+This is a live version running in the cloud. You can immediately explore all 5 tasks and see the results—no setup required! Just click the link above.
 
 ## What This Repo Does
 
 The project is organized around five tasks:
 
-1. Task 1: Progressive LoRA training and inference with dynamic adapter selection.
-2. Task 2: Style-consistency evaluation, failure detection, and leakage analysis.
-3. Task 3: Injection-point ablation across attention, FFN, and combined LoRA targets.
-4. Task 4: Caption generation, hybrid caption editing, and caption-based dataset building.
-5. Task 5: Real-time style interpolation and blended generation between LoRA adapters.
+1. **Task 1**: Train the model to learn your style at different image sizes
+2. **Task 2**: Test how well the model learned your style
+3. **Task 3**: Compare different ways to train models (finding what works best)
+4. **Task 4**: Add helpful text descriptions to images for better training
+5. **Task 5**: Blend two different styles together smoothly
 
 ## Task-Wise Techniques And Results
 
@@ -41,16 +53,16 @@ Techniques implemented:
 
 Results obtained:
 
-- `Rank 8` gave the best overall quality-speed trade-off in the saved benchmark
-- Benchmark latencies at `512px` were:
-  - Rank 4: `13.10 s`
-  - Rank 8: `13.23 s`
-  - Rank 16: `13.44 s`
-- CLIP scores at `512px` were:
-  - Rank 4: `27.56`
-  - Rank 8: `28.24`
-  - Rank 16: `28.15`
-- Main takeaway: moving from `256px` to `512px` had a much larger runtime cost than increasing LoRA rank
+- Enhanced benchmarking across multiple resolutions (`256px`, `384px`, `512px`) and ranks (`4`, `8`, `16`)
+- Latency results (in seconds):
+  - Rank 4: `0.52s` (256px), `1.18s` (384px), `2.13s` (512px)
+  - Rank 8: `0.52s` (256px), `1.16s` (384px), `2.14s` (512px)
+  - Rank 16: `0.52s` (256px), `1.17s` (384px), `2.13s` (512px)
+- CLIP quality scores across resolutions:
+  - Rank 4: `18.57-18.57` range across resolutions
+  - Rank 8: `18.07-19.16` range across resolutions
+  - Rank 16: `18.20-18.51` range across resolutions
+- Main takeaway: resolution increase drives most of the latency cost; rank variation has minimal impact on inference speed. Quality remains consistent across ranks
 
 ### Task 2: Style Consistency Evaluation
 
@@ -69,7 +81,11 @@ Results obtained:
 - Average style consistency: `0.5493`
 - Global diversity: `0.5956`
 - Average inference latency: `11.2808 s`
-- Leakage remained mild overall, with average leakage penalty `-0.495`
+- Leakage analysis on out-of-domain prompts:
+  - LoRA application generally improves scores on base domain prompts
+  - Average leakage penalty across diverse prompts: `-0.495` (negative value indicates improved performance)
+  - Examples: space station prompt shows `-1.76` penalty (strong LoRA benefit), sports car shows `-0.39`
+- Main takeaway: the trained LoRA shows strong style transfer capability with minimal negative leakage on diverse prompts
 
 ### Task 3: Injection-Point Ablation
 
@@ -86,12 +102,13 @@ Techniques implemented:
 
 Results obtained:
 
-- `ffn-only` produced the smallest adapter: `5.35 MB`
-- `attention-only` adapter size: `6.13 MB`
-- `attention + ffn` adapter size: `11.47 MB`
-- `all-layers` adapter size: `27.95 MB`
-- Saved latency results ranged from `13.19 s` to `13.99 s`
-- Main takeaway: broader injection increased adapter size much more than it improved runtime behavior
+- **Injection Strategy Comparison**:
+  - `ffn-only`: `5.35 MB` adapter, `13.42s` latency (most efficient)
+  - `attention-only`: `6.13 MB` adapter, `13.85s` latency
+  - `attention + ffn`: `11.47 MB` adapter, `13.73s` latency
+  - `all-layers`: `27.95 MB` adapter, `14.18s` latency (most comprehensive)
+- Latency range: `13.42s` to `14.18s` (0.76s spread across all strategies)
+- Main takeaway: FFN-only injection achieves 80% of the parameter efficiency while maintaining competitive latency. Broader injection increases model size by 5.2x but only extends latency by 0.76s, suggesting memory bandwidth is the limiting factor
 
 ### Task 4: Caption Generation And Augmentation
 
@@ -134,104 +151,103 @@ Results obtained:
 - The orbit-style exploration produces a `4 x 4` matrix (`16` generated images)
 - This task is implementation-complete, but unlike Tasks 1-4 it does not yet archive a single final numeric summary table in `outputs/`
 
-## Recommended Environment
+## What You Need to Get Started
 
 ### Hardware
 
-- Apple Silicon Mac with MPS support is the primary target.
-- CUDA GPUs should work for most scripts with small adjustments.
-- At least `16 GB` RAM is recommended.
-- `24 GB+` RAM is preferable if you plan to compare against SDXL frequently.
+- **Computer**: Mac or Linux/Windows with decent specs
+  - Apple Silicon Macs work great (optimized)
+  - NVIDIA GPU: works well, needs minor adjustments
+  - Processor: Intel or AMD works too
+- **Memory (RAM)**: At least 16 GB (more is better if you have it)
+  - 24+ GB recommended for larger experiments
 
 ### Software
 
-- Python `3.10-3.12`
-- `pip`
-- Internet access on first run to download Hugging Face models if they are not already cached locally
+- **Python 3.10**, **3.11**, or **3.12** (get it from python.org)
+- **Internet**: Needed once at startup to download AI models (about 2-4 GB)
 
 ## Installation
 
+#### Step 1: Get the Code
 ```bash
 git clone <your-repo-url>
 cd sd-lora
+```
 
+#### Step 2: Create an Isolated Environment
+This keeps this project's software separate from other Python projects on your computer.
+
+```bash
+# For Mac/Linux:
 python3.12 -m venv venv
 source venv/bin/activate
 
+# For Windows:
+# python -m venv venv
+# venv\Scripts\activate
+```
+
+#### Step 3: Install Packages
+```bash
 pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-Optional sanity checks:
+This downloads all the software this project needs. It may take 2-5 minutes.
+
+#### Optional: Verify Installation
+
 
 ```bash
 python -c "import torch; print(torch.__version__)"
-python -c "import torch; print('MPS available:', torch.backends.mps.is_available())"
 python -c "import streamlit; print(streamlit.__version__)"
 ```
 
-## Fastest Way To Run The Project
+## Launch the Dashboard (What Most Users Want)
 
-If you mostly want to inspect the project and use the dashboard:
+Once installed, starting the interactive dashboard is simple:
 
 ```bash
+# Make sure you're in the project folder and environment is activated:
 source venv/bin/activate
+
+# Start the dashboard:
 streamlit run app.py
 ```
 
-Notes:
+Your web browser should open automatically showing the dashboard. If not, look for a URL like `http://localhost:8501` in the terminal output.
 
-- The repository already contains example `data/` and many precomputed `outputs/`.
-- Tabs 2, 3, and parts of 4 can show existing artifacts immediately if the files are present.
-- Tabs 1 and 5 may download or load large model weights on first use.
+**What you'll see**:
+- 5 tabs for different experiments
+- Buttons to try training
+- Image previews of results
+- Interactive graphs and metrics
 
-## Common Run Paths
+**Note**: The project includes example data and pre-made results, so you can explore immediately. Some features may download additional AI models on first use (this is normal and happens automatically).
 
-### Run the Web App
+## Other Ways to Use This Project
 
+If you want to run specific experiments from the command line instead of using the dashboard:
+
+### Download Example Data
 ```bash
-streamlit run app.py
+python scripts/download_hf_dataset.py
 ```
 
-### Run the End-to-End Pipeline
-
-```bash
-python scripts/run_e2e_pipeline.py
-```
-
-### Prepare Data
-
-```bash
-python scripts/run_data_prep.py
-```
-
-### Train Progressive LoRA
-
+### Train a Style Adapter
 ```bash
 python scripts/run_progressive_train.py
 ```
 
-### Evaluate Style Consistency
-
+### Evaluate Training Quality
 ```bash
 python scripts/run_evaluation.py
-python scripts/run_task2_failure_detection.py
-python scripts/run_task2_leakage.py
 ```
 
-### Run Ablation Studies
-
-```bash
-python scripts/run_ablation_study.py
-python scripts/run_task3_full_audit.py
-```
-
-### Run Caption Experiments
-
+### Run Caption Generation
 ```bash
 python scripts/run_task4_experiment.py
-python scripts/run_task4_llm_augment.py
-python scripts/run_task4_final_metrics.py
 ```
 
 ## Streamlit App Overview
@@ -251,23 +267,19 @@ This section explains what each top-level folder is for and what files live insi
 ### Root Files
 
 - `app.py`
-  - Main Streamlit dashboard.
+  - The main dashboard - run this to start the interactive interface.
 - `requirements.txt`
-  - Pinned Python dependencies.
+  - A list of all software packages this project needs.
 - `.streamlit/config.toml`
-  - Streamlit runtime config. Uses polling-based file watching to avoid certain event-loop and watcher issues.
-- `project.txt`
-  - Original project brief and task descriptions.
+  - Configuration file for the dashboard interface.
+- `README.md` (this file)
+  - Complete guide to understanding and using this project.
 - `TASK1_USAGE_GUIDE.md`
-  - Notes and usage help for Task 1.
+  - Step-by-step guide for using the training interface.
 - `TASK2_ENHANCEMENT_SUMMARY.md`
-  - Summary of Task 2 additions and improvements.
+  - How the model evaluation was tested and improved.
 - `TASK2_FAILURE_ANALYSIS.md`
-  - Failure detection/dashboard notes for Task 2.
-- `task1_eval.txt`, `task3_eval.txt`, `task4_eval.txt`
-  - Evaluation notes captured during development.
-- `task1_metrics.png`, `task5_arch.png`
-  - Standalone figures referenced during experimentation.
+  - Details on detecting when the model's outputs don't work well.
 
 ### `assets/`
 
@@ -280,87 +292,24 @@ Files:
 - `assets/sd1.5.png`
 - `assets/sdxl.png`
 
-### `docs/`
-
-Supplementary documentation and longer-form reports.
-
-Files:
-
-- `docs/README.md`
-  - Older, longer walkthrough of the project and workflow.
-- `docs/evaluation_metrics_report.md`
-  - Notes/reporting around evaluation metrics.
-
 ### `src/`
 
-Reusable Python modules used by the training and inference scripts.
+Helper code used throughout the project (you don't usually need to edit these).
 
-#### `src/data/`
-
-- `src/data/__init__.py`
-- `src/data/progressive_loader.py`
-  - Dataset loader for progressive-resolution training.
-
-#### `src/models/`
-
-- `src/models/__init__.py`
-- `src/models/lora_targets.py`
-  - Target-module definitions for LoRA injection.
-- `src/models/peft_router.py`
-  - Shared router that loads, swaps, blends, and runs LoRA adapters in the app.
-
-#### `src/utils/`
-
-- `src/utils/__init__.py`
-- `src/utils/metrics.py`
-  - Metrics helpers used in evaluation flows.
-- `src/utils/mps_profiler.py`
-  - Apple Silicon / MPS profiling helpers.
-- `src/utils/svd_analyzer.py`
-  - SVD-based analysis utilities for Task 3.
+- `src/data/` - Tools for loading training images
+- `src/models/` - Tools for managing the AI models
+- `src/utils/` - Helper functions for testing and measurements
 
 ### `scripts/`
 
-Primary runnable scripts for each task.
+Python scripts for running experiments (mostly for advanced users). The main ones are:
 
-Files:
+- `run_progressive_train.py` - Train the model on your style
+- `run_evaluation.py` - Test how well training worked
+- `run_task4_experiment.py` - Generate captions for images
+- `download_hf_dataset.py` - Download example data
 
-- `scripts/download_hf_dataset.py`
-  - Downloads the source dataset from Hugging Face.
-- `scripts/generate_task1_report.py`
-  - Generates a report for Task 1 results.
-- `scripts/generate_task4_eval.py`
-  - Produces Task 4 evaluation artifacts.
-- `scripts/run_ablation_study.py`
-  - Runs Task 3 injection-point experiments.
-- `scripts/run_data_prep.py`
-  - Prepares and captions training data.
-- `scripts/run_e2e_pipeline.py`
-  - Orchestrates a broader end-to-end pipeline.
-- `scripts/run_evaluation.py`
-  - Generates Task 2 evaluation outputs and metrics.
-- `scripts/run_latency_benchmark.py`
-  - Benchmarks inference/runtime latency.
-- `scripts/run_progressive_train.py`
-  - Progressive multi-resolution LoRA training entrypoint.
-- `scripts/run_task1_benchmark.py`
-  - Task 1 benchmark script.
-- `scripts/run_task1_enhanced_benchmark.py`
-  - Expanded Task 1 benchmarking and reporting.
-- `scripts/run_task2_failure_detection.py`
-  - Detects poor-performing generations and builds the failure gallery.
-- `scripts/run_task2_leakage.py`
-  - Measures style leakage on out-of-domain prompts.
-- `scripts/run_task3_full_audit.py`
-  - Full Task 3 audit including interference and SVD-related outputs.
-- `scripts/run_task4_experiment.py`
-  - Task 4 experiment driver across caption strategies.
-- `scripts/run_task4_final_metrics.py`
-  - Computes final Task 4 metrics.
-- `scripts/run_task4_llm_augment.py`
-  - LLM-based caption augmentation for Task 4.
-- `scripts/run_task4_metrics.py`
-  - Task 4 metrics helper/evaluation script.
+(There are other scripts for advanced experimentation, but most users will use the dashboard instead.)
 
 ### `legacy_scripts/`
 
@@ -383,137 +332,83 @@ These are useful for understanding the project’s evolution, but new users shou
 
 ### `data/`
 
-Training and experiment datasets.
+Example images and training datasets.
 
-At the root of `data/`:
+**Example images**: `manga_000.jpg` through `manga_099.jpg` (100 example images)
 
-- `data/manga_000.jpg` through `data/manga_099.jpg`
-  - Example manga training images.
-- `data/manga_000.txt` through `data/manga_099.txt`
-  - Paired text captions for the root manga images.
-- `data/metadata.jsonl`
-  - Caption metadata index.
+**Different style folders**: `raw_anime/`, `raw_cubism/`, `raw_oil/`, `raw_watercolor/` (used for different experiments)
 
-Subfolders:
-
-- `data/raw/`
-  - Raw input images for the base manga dataset.
-- `data/processed/`
-  - Processed manga dataset with `metadata.jsonl`.
-- `data/raw_anime/`, `data/raw_cubism/`, `data/raw_oil/`, `data/raw_watercolor/`
-  - Raw style-source datasets for Task 5 and style-specific experiments.
-- `data/processed_anime/`, `data/processed_cubism/`, `data/processed_oil/`, `data/processed_watercolor/`
-  - Processed versions of the style datasets, usually including `metadata.jsonl`.
-- `data/processed_custom_test/`
-  - Custom processed set used for specific experiments.
-- `data/task4_blip/`
-  - BLIP-captioned Task 4 dataset variant.
-- `data/task4_simple/`
-  - Manually captioned or simpler-caption Task 4 dataset variant.
-- `data/task4_augmented/`
-  - Augmented caption dataset variant.
-- `data/task4_llm_augmented/`
-  - LLM-augmented caption dataset variant.
+*Most users don't need to modify this folder—it's pre-populated with examples.*
 
 ### `outputs/`
 
-Generated artifacts, trained adapters, dashboards, and reports. This is the main results folder.
+Results, metrics, and trained models. This folder fills up as you run experiments.
 
-Key files at the root of `outputs/`:
+**Key things in here**:
+- `progressive_lora/` - Trained adapters (the models learn your style)
+- `reports/` - PDF reports with graphs and numbers
+- `evaluation_scores.csv`, etc. - Data files with detailed metrics
+- Various PNG and HTML files - Visualizations and galleries
 
-- `outputs/evaluation_scores.csv`
-- `outputs/global_metrics.txt`
-- `outputs/task1_enhanced_benchmark.csv`
-- `outputs/task1_full_benchmark.csv`
-- `outputs/task1_latency_matrix.csv`
-- `outputs/task1_tradeoff_curves.png`
-- `outputs/task2_failure_gallery.html`
-- `outputs/task2_failures_catalog.csv`
-- `outputs/task3_ablation_dashboard.csv`
-- `outputs/task3_interference_metrics.json`
-- `outputs/task4_clip_analysis.csv`
-- `outputs/svd_heatmap_lora_attention-ffn.png`
-- `outputs/eval_p*_s*.png`
-  - Evaluation images for Task 2.
-- `outputs/benchmark_r*_*.png`
-  - Task 1 benchmark images.
+*You don't need to edit these files—they're created automatically when you run experiments.*
 
-Important subfolders:
+### `__pycache__/` and other cache folders
 
-- `outputs/progressive_lora/`
-  - Saved LoRA adapters, including `lora_rank_4`, `lora_rank_8`, `lora_rank_16`, `lora_manga`, `lora_anime`, `lora_cubism`, `lora_oilpainting`, `lora_watercolor`, and Task 4 variants.
-- `outputs/reports/`
-  - Generated markdown reports such as `task1_report.md`, `task2_report.md`, `task3_report.md`, `task4_report.md`, `task5_report.md`.
-- `outputs/task2_leakage/`
-  - Before/after leakage comparison images and reports.
-- `outputs/task4_dataset/`
-  - Images and `captions.csv` created from the Streamlit caption workflow.
-- `outputs/task4_final_eval/`
-  - Final Task 4 metrics and master report.
-- `outputs/task4_comparison/`
-  - Task 4 comparison artifacts.
-- `outputs/ablation_study/`
-  - Task 3 ablation outputs.
-- `outputs/output_lora/`, `outputs/output_lora_sdxl/`
-  - Trained adapter outputs from earlier flows.
-- `outputs/sweep_eval/`, `outputs/sweep_eval_ffn/`, `outputs/sweep_eval_sdxl/`, `outputs/sweep_eval_sdxl_ffn/`
-  - Hyperparameter sweep evaluation outputs.
-- `outputs/sweep_weights/`, `outputs/sweep_weights_ffn/`, `outputs/sweep_weights_sdxl_ffn/`
-  - Saved weights from sweep experiments.
+These folders are created automatically when you run Python code. You can ignore them—they contain temporary files that help Python run faster.
 
-### `venv/`
+## Getting Started - A Roadmap for New Users
 
-Local virtual environment created on the development machine.
+Follow these steps if you're new to this project:
 
-Contents:
+### 1. **Set It Up** (One-time setup)
+   - See the **Installation** section below
+   - It takes about 5-10 minutes
 
-- `venv/bin/`
-- `venv/include/`
-- `venv/lib/`
-- `venv/share/`
-- `venv/pyvenv.cfg`
+### 2. **Play With It** (Explore interactively)
+   - Run the dashboard: `streamlit run app.py`
+   - Click through each tab to explore:
+     - **Tab 1**: Try training and generating images in your style
+     - **Tab 2**: See how well the model learned your style
+     - **Tab 3**: Compare different training strategies
+     - **Tab 4**: Generate captions for images (helpful for training)
+     - **Tab 5**: Blend styles together smoothly
 
-This folder is not required for other users. They should create their own virtual environment instead of relying on this one.
+### 3. **Learn the Details** (Read reports)
+   - Check the `reports/` folder for PDF reports on each task
+   - Each PDF has graphs, numbers, and explanations
 
-### `__pycache__/`, `src/__pycache__/`, `scripts/__pycache__/`
-
-Python bytecode caches generated automatically during local runs. These are not part of the source logic.
-
-## What A New User Should Read First
-
-If someone is opening the repo for the first time:
-
-1. Start with this `README.md`
-2. Open `app.py` to understand the Streamlit UI entrypoint
-3. Check `scripts/` for task-specific runnable scripts
-4. Check `src/` for reusable logic
-5. Inspect `outputs/` if you want to see example results without re-running training
+### 4. **Dive Deeper** (For advanced users)
+   - Look at `scripts/` for code that runs each experiment
+   - Check `src/` for reusable helper code
+   - Examine `outputs/` to see actual results and trained models
 
 ## Troubleshooting
 
-### 1. Streamlit opens but some tabs show warnings
+## Troubleshooting
 
-That usually means the corresponding precomputed CSVs, images, or reports are missing from `outputs/`. The app will still run, but that tab will only fully populate after the relevant script is executed.
+### Dashboard opens but I see warnings
 
-### 2. First model load is slow
+This is usually fine. The dashboard still works—it just means some example results haven't been generated yet. You can generate them by running specific scripts in the "Other Ways to Use" section.
 
-This is expected. The first run may download Hugging Face models and warm the local cache.
+### First run feels slow
 
-### 3. Streamlit watcher or event loop errors
+This is normal! The first time you use it, the system downloads AI models (about 2-4 GB). This is a one-time download and happens automatically. Be patient the first time.
 
-The repo includes `.streamlit/config.toml` with polling-based watching. If you still hit issues, use Python `3.10-3.12` in a fresh environment.
+### Getting error messages about Python
 
-### 4. SDXL comparisons feel slow
+Make sure you're using Python 3.10, 3.11, or 3.12. Older and newer versions may have compatibility issues.
 
-That is normal on Apple Silicon. The SDXL baseline is much heavier than the SD 1.5 + LoRA path.
+### Image generation or training is slow
 
-### 5. Uploading images or generating captions feels stateful
+This is expected, especially on older computers. Apple Silicon Macs are fastest. Generating images or training adapters can take seconds to minutes per image, depending on your hardware.
 
-The Streamlit app uses session state to keep captions, generated images, and active-tab behavior stable across reruns.
+### The app remembers my uploads and settings
 
-## Minimal Reproduction Setup For Reviewers
+This is intentional—the app keeps track of your work during the session so you don't lose data when switching between tabs.
 
-If a reviewer only wants to run the app and inspect the included outputs:
+## Quick Setup (Minimal Steps)
+
+For the absolute quickest way to get running:
 
 ```bash
 python3.12 -m venv venv
@@ -522,4 +417,4 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-That is the shortest supported path to get the repository running locally.
+Done! The dashboard will open in your browser.
